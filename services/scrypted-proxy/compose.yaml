@@ -1,0 +1,18 @@
+# HTTPS for Scrypted's web page on the Tailscale name, e.g.
+# https://<machine>.<tailnet>.ts.net:10444 -> Scrypted on 127.0.0.1:10443.
+# The certificate comes from `tailscale cert` (renew-cert.sh, monthly cron),
+# so it needs HTTPS turned on in the Tailscale admin console (DNS > HTTPS).
+name: scrypted-proxy
+services:
+  scrypted-proxy:
+    container_name: scrypted-proxy
+    image: caddy:2
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      HH_TAILSCALE_IP: ${HH_TAILSCALE_IP}
+      HH_TS_HOSTNAME: ${HH_TS_HOSTNAME}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${HH_DATA}/scrypted-proxy/certs:/certs:ro
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "5"}}

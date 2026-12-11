@@ -31,7 +31,8 @@ if docker ps --format '{{.Names}}' | grep -qx matter-server; then
 fi
 rclone_conf=$(rclone config file | tail -1)
 
-tar -czf "$file.partial" \
+# -h: harness.env may be a symlink to a private config repo; store its content.
+tar -h -czf "$file.partial" \
     -C "$(dirname "$HH_ROOT")" "$(basename "$HH_ROOT")" \
     -C "$(dirname "$HH_SECRETS")" "$(basename "$HH_SECRETS")" \
     -C "$(dirname "$rclone_conf")" "$(basename "$rclone_conf")" \

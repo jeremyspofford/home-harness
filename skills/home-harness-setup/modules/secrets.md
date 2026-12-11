@@ -27,7 +27,7 @@ Generate machine-to-machine passwords yourself (`python3 -c 'import secrets;prin
 - Save its token with the script above as `1password-service-account.token`. Use the CLI in Docker: `docker run --rm -e OP_SERVICE_ACCOUNT_TOKEN="$(cat FILE)" 1password/op:2 op vault list`.
 - Reference the vault by ID; names with en dashes vs hyphens trip up `op://` paths.
 - Rate limit on family plans: about 1,000 reads per hour. Read at job start, not per request.
-- Keep the files as the runtime copy and mirror them into the vault as Secure Notes (one per file, one hidden field per variable). Pipe the item JSON to `op item create -` so values never appear on a command line.
+- 1Password is the main copy; the files are the local cache the services read, so the house still starts when 1Password is unreachable. `harness secrets push [--update] FILE` stores a file as a Secure Note titled `<hostname>: <file>` (one hidden field per variable; values never on a command line); `harness secrets pull` writes the files from the vault (nightly via `harness cron`). After a crash: save the service account token, `harness secrets pull`, done.
 - Never store **only** in this vault the key that decrypts the backups: the service account token is inside those backups. That key belongs in the user's personal vault too.
 
 ## Verify

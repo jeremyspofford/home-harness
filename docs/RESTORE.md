@@ -20,6 +20,8 @@ What to do if the machine dies. Your settings and secrets come back from the
 
 ## 2. Settings, secrets and this app
 
+If your secrets are in 1Password (HH_OP_VAULT): clone this repo, restore your `harness.env`, save the service account token with `./harness secret 1password-service-account.token`, and run `./harness secrets pull`. Otherwise use the setup archive:
+
 ```sh
 tar -xzf ~/restore/decrypted/setup-*.tar.gz -C ~/restore/setup
 ```
@@ -46,6 +48,8 @@ sudo tar -xzf ~/restore/decrypted/scrypted-*.tar.gz -C $HH_DATA
 ./harness up scrypted
 ```
 
+Then set Scrypted's server address (Settings > Scrypted Server Address) to the new machine's home-network IP and reload the HomeKit plugin. The cameras keep their Apple Home pairings.
+
 ## 5. Matter
 
 ```sh
@@ -58,6 +62,8 @@ sudo mkdir -p $HH_DATA/matter-server && sudo tar -xzf ~/restore/setup/matter-ser
 ```sh
 ./harness up                      # every part in HH_MODULES
 services/mosquitto/make-passwd.sh # if mosquitto is on (before its first start)
+sudo mkdir -p $HH_DATA/myride-bridge && sudo chown 100:101 $HH_DATA/myride-bridge   # bus bridge, if on
+services/myride-bridge/renew-token.sh --force
 ./harness install-restic && ./harness cron --install
 ```
 

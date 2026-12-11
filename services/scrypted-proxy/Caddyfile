@@ -1,0 +1,16 @@
+# Scrypted's web page over Tailscale with a real certificate (names from harness.env).
+{
+	auto_https off
+	# home-proxy owns Caddy's admin port when both run.
+	admin off
+}
+
+{$HH_TS_HOSTNAME}:10444 {
+	bind {$HH_TAILSCALE_IP}
+	tls /certs/cert.crt /certs/cert.key
+	reverse_proxy https://127.0.0.1:10443 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+}
