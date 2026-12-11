@@ -59,6 +59,7 @@ check)
     module_on scrypted-proxy && { [[ -n "${HH_TS_HOSTNAME:-}" ]] || { echo "  MISSING  HH_TS_HOSTNAME in harness.env"; missing=1; }; }
     module_on mosquitto && need_secret mqtt.env "services/mosquitto/make-passwd.sh creates it"
     module_on myride-bridge && need_secret 1password-service-account.token "harness secret 1password-service-account.token"
+    module_on music-assistant && need_secret music-assistant.env "services/music-assistant/create-admin.sh creates it"
     [[ -x /usr/local/sbin/restic-backup ]] && need_secret restic-password "made by harness install-restic"
     stat -c '%a' "$HH_SECRETS"/* 2>/dev/null | grep -qv 600 && echo "  WARNING  some secret files are not mode 600"
     echo "Running:"
