@@ -51,9 +51,11 @@ Ask in rounds. Adapt wording to what step 1 found; drop options that are already
 
 **Round 3 - follow-ups**, only for what was picked, for example: which AI/LLM for voice, whether the domain is on Cloudflare, which phone gets alerts, the rooms on each floor (ask as free text).
 
+**Round 4 - how Claude may help** (`multiSelect: true`). First check which connectors and tools this session actually has (MCP servers, `gh`, `docker`, a browser tool), then offer only those that fit the chosen parts. Read `connectors.md` for what each can do. Example: "I can do some of the setup for you instead of walking you through it. Which may I use?" - *Cloudflare connector: DNS records and the tunnel* / *Home Assistant connector (ha-mcp): integrations, HomeKit Bridge, dashboards* / *Browser: fill in web consoles, showing you each change before saving* / *None: walk me through it*. A connector that isn't connected yet: say how to add it (e.g. Claude settings > Connectors) and whether it's worth it; never require one.
+
 ## Step 3: Confirm
 
-Show one short summary: each chosen module, what it installs or changes, what the user will need to do by hand (accounts, pairing codes, app taps), and anything chosen that conflicts or needs a prerequisite (e.g. cameras in Apple Home needs Apple Home; AI control from outside needs a tunnel or HA Cloud). Then ask with AskUserQuestion: *Build it* / *Change something* / *Cancel*. Loop back to the right round on "Change something".
+Show one short summary: each chosen module, what it installs or changes, which steps Claude will do through an allowed connector, what the user will need to do by hand (accounts, pairing codes, app taps), and anything chosen that conflicts or needs a prerequisite (e.g. cameras in Apple Home needs Apple Home; AI control from outside needs a tunnel or HA Cloud). Then ask with AskUserQuestion: *Build it* / *Change something* / *Cancel*. Loop back to the right round on "Change something".
 
 ## Step 3b: Write the settings
 
