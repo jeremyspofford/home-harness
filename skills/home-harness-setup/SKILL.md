@@ -14,7 +14,7 @@ This skill drives the Home Harness app: the repo that contains this skill (clone
 - `harness.env` holds **everything personal** (paths, domain names, Tailscale address, phone, which parts run). Git ignores it. The code and templates are shared and never edited per house.
 - `services/<part>/compose.yaml` are the templates; Docker Compose fills them in from `harness.env`.
 - `harness` is the command: `init`, `check`, `up`, `down`, `status`, `logs`, `config`, `secret`, `backup`, `install-restic`, `cron`, `notify` (`harness help`).
-- Parts: `homeassistant scrypted matter-server uptime-kuma voice home-proxy cloudflared mosquitto myride-bridge`.
+- Parts: `homeassistant scrypted matter-server uptime-kuma music-assistant voice home-proxy cloudflared mosquitto myride-bridge`.
 
 Onboarding answers become `harness.env`; building is mostly `harness up <part>` plus the manual steps in the module files. Prefer improving the app (templates, scripts) over one-off changes on a machine, so every house gets the fix.
 
@@ -77,6 +77,7 @@ Do only the chosen modules, in this order, each verified before the next. Read t
 | 8 | Uptime monitoring and health dashboard | `modules/monitoring.md` |
 | 9 | Liquid Glass theme and kiosk dashboard | `modules/dashboards.md` |
 | 10 | AI control (HA-MCP) and local voice | `modules/ai-and-voice.md` |
+| 11 | Music Assistant (streaming services on every speaker) | `modules/music.md` |
 
 The compose snippets in the module files are already in `services/`; start a part with `./harness up <part>` and check it with `./harness check`. Secrets: `./harness secret NAME [KEY]`, which the user runs in a real terminal. Backups: `./harness install-restic` (whole machine), then `./harness backup all` once and `./harness cron --install`. Paths in the module files (`~/home-data`, `~/.config/home-secrets`) are the defaults from `harness.env.example`.
 

@@ -11,6 +11,7 @@ The code is shared; **your install is one file**, `harness.env`, which holds eve
 | Matter | Devices already in Apple Home shared into Home Assistant |
 | AI control | Claude controls the house through ha-mcp, behind a locked-down Cloudflare Tunnel |
 | Backups | Nightly encrypted archives per app, a whole-machine restic backup, and a restore guide |
+| Music everywhere | Music Assistant: your streaming services on Sonos, AirPlay and Cast speakers, from Home Assistant |
 | Uptime alerts | Uptime Kuma and a System dashboard, with pushes to your phone |
 | Liquid Glass look | An Apple-style frosted-glass theme, applied per dashboard |
 | Kiosk | A wall-tablet dashboard: calendar, weather, quick controls |
@@ -50,7 +51,7 @@ docs/RESTORE.md       rebuilding a dead machine from the backups
 skills/               the Claude Code skill that walks you through it
 ```
 
-Parts: `homeassistant` `scrypted` `matter-server` `uptime-kuma` `voice` `home-proxy` `cloudflared` `mosquitto` `myride-bridge` (school bus tracking for districts on My Ride K-12).
+Parts: `homeassistant` `scrypted` `matter-server` `uptime-kuma` `music-assistant` `voice` `home-proxy` `cloudflared` `mosquitto` `myride-bridge` (school bus tracking for districts on My Ride K-12).
 
 ## Use it without Claude
 

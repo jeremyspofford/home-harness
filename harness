@@ -27,7 +27,7 @@ set -euo pipefail
     echo "No harness.env yet: run 'harness init'." >&2; exit 1
 }
 
-ALL_PARTS="homeassistant scrypted scrypted-proxy matter-server uptime-kuma voice home-proxy cloudflared mosquitto myride-bridge"
+ALL_PARTS="homeassistant scrypted scrypted-proxy matter-server uptime-kuma music-assistant voice home-proxy cloudflared mosquitto myride-bridge"
 die() { echo "$*" >&2; exit 1; }
 parts() { if [[ $# -gt 0 ]]; then echo "$@"; else echo "$HH_MODULES"; fi; }
 compose() {

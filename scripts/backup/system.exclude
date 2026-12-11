@@ -14,3 +14,4 @@ $HOME/.local/share/claude/versions
 $HOME/.local/lib
 $HH_DATA/voice
 $HH_BACKUPS
+$HH_DATA/music-assistant/.cache
