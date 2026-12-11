@@ -8,7 +8,7 @@ services:
   myride-bridge:
     container_name: myride-bridge
     image: myride-ha-bridge:local
-    build: ./image   # upstream image + a one-line fix, see image/Dockerfile
+    build: ./image   # upstream image + local fixes, see image/apply-patches.js
     restart: unless-stopped
     env_file: ["${HH_SECRETS}/mqtt.env"]
     environment:
