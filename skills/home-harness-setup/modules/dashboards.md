@@ -14,3 +14,16 @@
 
 ## Verify
 Screenshot the dashboard (headless browser with a kiosk login, or ask the user for a photo) in light and dark mode.
+
+## Home dashboard layout
+- One section per room, named after the room, holding everything in it: lights, plugs, speakers. Don't make a "Plugs" section; people look for a lamp by where it is.
+- A **Whole House** section at the top for things that span rooms: Good Morning and Good Night buttons, and a group such as all the holiday lights.
+- Plugs and lights toggle on tap and open details on hold. Names stay short enough not to be cut off on a phone; use `columns: 12` for a long one.
+- After adding any device, put it on the dashboards too, then compare every `light` and `switch` the user controls with what the dashboards show. A device that is only in the device list looks missing to the user.
+
+## Good Morning and Good Night
+- Two scripts, `script.good_morning` and `script.good_night`, started by a schedule, a voice sentence and a dashboard button, so the steps live in one place.
+- Good Night turns the lights off and lowers the heat; Good Morning does the reverse. Target lights by label, so adding one needs no edit.
+- Keep the two temperatures in `input_number` helpers so the user can change them without opening the script.
+- Skip any thermostat that is off or in Eco, and set `continue_on_error: true` on each device step so one offline plug doesn't stop the heat.
+- Leave outdoor security lights out of both unless asked.
