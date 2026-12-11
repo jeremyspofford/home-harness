@@ -10,7 +10,7 @@
 - Views: **Today** (clock-weather, today's calendar, quick toggles, a conditional card for live things like a school bus), **Week**, **Cameras** (snapshots, never a live doorbell feed unless asked).
 - Create a non-admin HA user for the tablet; save its login with the secrets script. Fully Kiosk Browser (Android) or Guided Access (iPad) keeps it on the dashboard.
 - Conditional sections (`visibility`) keep the screen calm: show a card only while it matters.
-- Custom card editors can break after HA frontend updates (blank labels on toggles); edit those cards in YAML and check for a card update.
+- Custom card editors can break after HA frontend updates. Toggles with no labels (Week Planner, Bubble Card) come from HA dropping `<ha-formfield>`: copy `services/homeassistant/www/ha-formfield-shim.js` to `/config/www/` and add `/local/ha-formfield-shim.js` as a dashboard resource (module). It steps aside if HA brings the element back.
 
 ## Verify
 Screenshot the dashboard (headless browser with a kiosk login, or ask the user for a photo) in light and dark mode.
