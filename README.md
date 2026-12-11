@@ -17,6 +17,27 @@ The code is shared; **your install is one file**, `harness.env`, which holds eve
 | Local voice | Whisper and Piper on your machine, with an LLM fallback |
 | Secrets | A private secrets folder, optionally mirrored to a 1Password vault for agents |
 
+## What it looks like
+
+These are from a demo house with made-up people and devices.
+
+**Family kiosk** (Liquid Glass theme, light and dark): the school bus, weather, today's events, to-do and shopping lists, and the main switches.
+
+![Kiosk, light](docs/screenshots/kiosk-today-light.jpg)
+![Kiosk, dark](docs/screenshots/kiosk-today-dark.jpg)
+
+**Everyone's week**, one colour per person:
+
+![Week planner](docs/screenshots/kiosk-week.jpg)
+
+**Home controls:**
+
+![Home controls](docs/screenshots/home-controls.jpg)
+
+**System dashboard**, for the server itself:
+
+![System dashboard](docs/screenshots/system.jpg)
+
 ## What's in it
 
 ```
