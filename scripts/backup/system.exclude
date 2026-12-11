@@ -1,0 +1,16 @@
+# Left out of the whole-machine backup: caches and tools that reinstall
+# themselves. Add your own in system.exclude.local (repo root, not committed).
+$HOME/.cache
+$HOME/.npm
+$HOME/go/pkg
+$HOME/.vscode-server
+$HOME/.var/app/*/cache
+$HOME/.local/share/mise
+$HOME/.local/share/flatpak
+$HOME/.local/share/pnpm
+$HOME/.local/share/uv
+$HOME/.local/share/Trash
+$HOME/.local/share/claude/versions
+$HOME/.local/lib
+$HH_DATA/voice
+$HH_BACKUPS

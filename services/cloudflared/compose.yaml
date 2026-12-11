@@ -1,0 +1,15 @@
+# Cloudflare Tunnel: makes ONLY the ha-mcp endpoint reachable from the
+# internet, so Claude can control the house from anywhere. Set the tunnel's
+# ingress in the Cloudflare dashboard to pass only the ha-mcp webhook path, its
+# sign-in paths, Home Assistant's login page and /auth/token; everything else
+# 404. Token: ${HH_SECRETS}/cloudflared.env (TUNNEL_TOKEN=...).
+name: cloudflared
+services:
+  cloudflared:
+    container_name: cloudflared
+    image: cloudflare/cloudflared:latest
+    network_mode: host
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    env_file: ["${HH_SECRETS}/cloudflared.env"]
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "5"}}

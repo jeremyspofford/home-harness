@@ -1,0 +1,28 @@
+# School bus tracking for districts on Tyler's My Ride K-12: live bus position,
+# stops away and arrival time in Home Assistant, through
+# github.com/legrego/myride-ha-bridge over MQTT. Start mosquitto first.
+# Sign-in: renew-token.sh keeps it signed in (see that file).
+# Status page: http://127.0.0.1:8099 on this machine only (it has no login).
+name: myride-bridge
+services:
+  myride-bridge:
+    container_name: myride-bridge
+    image: myride-ha-bridge:local
+    build: ./image   # upstream image + a one-line fix, see image/Dockerfile
+    restart: unless-stopped
+    env_file: ["${HH_SECRETS}/mqtt.env"]
+    environment:
+      MQTT_BROKER: mosquitto
+      MQTT_PORT: "1883"
+      MQTT_TOPIC_PREFIX: myride
+      TZ: ${TZ}
+      LOG_LEVEL: info
+      API_PORT: "8099"
+      TOKEN_FILE: /data/refresh_token
+    ports: ["127.0.0.1:8099:8099"]
+    networks: [mqtt]
+    volumes: ["${HH_DATA}/myride-bridge:/data"]
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "5"}}
+networks:
+  mqtt:
+    external: true

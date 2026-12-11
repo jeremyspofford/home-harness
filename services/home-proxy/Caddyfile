@@ -1,0 +1,30 @@
+# Names come from harness.env (passed in by compose.yaml).
+{
+	# If another Caddy runs on this machine, keep this so they don't fight over the admin port.
+	admin off
+	auto_https disable_redirects
+}
+
+(cloudflare_tls) {
+	tls {
+		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+		resolvers 1.1.1.1 1.0.0.1
+	}
+}
+
+{$HH_HA_HOST} {
+	bind {$HH_TAILSCALE_IP}
+	import cloudflare_tls
+	# Home Assistant must trust 127.0.0.1 as a proxy (configuration.yaml:
+	# http: use_x_forwarded_for: true, trusted_proxies: [127.0.0.1]).
+	# Dropping the client address keeps Tailscale visitors counted as local.
+	reverse_proxy 127.0.0.1:8123 {
+		header_up -X-Forwarded-For
+	}
+}
+
+{$HH_STATUS_HOST} {
+	bind {$HH_TAILSCALE_IP}
+	import cloudflare_tls
+	reverse_proxy 127.0.0.1:3001
+}

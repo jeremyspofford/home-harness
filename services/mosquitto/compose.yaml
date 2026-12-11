@@ -1,0 +1,21 @@
+# Mosquitto: the MQTT broker. Home Assistant (host network) reaches it on
+# 127.0.0.1:1883; other containers join the "mqtt" network and use the host
+# name "mosquitto". Not reachable from the LAN or Tailscale.
+# Run ./make-passwd.sh once before starting it.
+name: mosquitto
+services:
+  mosquitto:
+    container_name: mosquitto
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    user: "1883:1883"
+    ports: ["127.0.0.1:1883:1883"]
+    networks: [mqtt]
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ${HH_DATA}/mosquitto/auth:/mosquitto/auth
+      - ${HH_DATA}/mosquitto/data:/mosquitto/data
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "5"}}
+networks:
+  mqtt:
+    name: mqtt

@@ -1,0 +1,15 @@
+# Scrypted: cameras into Apple Home (HomeKit Secure Video). Web UI:
+# https://<this machine>:10443. State: ${HH_DATA}/scrypted.
+name: scrypted
+services:
+  scrypted:
+    container_name: scrypted
+    image: ghcr.io/koush/scrypted:latest
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      - SCRYPTED_DOCKER_AVAHI=true
+    volumes:
+      - ${HH_DATA}/scrypted:/server/volume
+      - ${HH_DATA}/avahi:/etc/avahi
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "5"}}

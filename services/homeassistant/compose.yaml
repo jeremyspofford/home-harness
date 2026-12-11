@@ -1,0 +1,18 @@
+# Home Assistant (Container install). Web UI: http://<this machine>:8123
+# All state lives in ${HH_DATA}/homeassistant (owned by root).
+name: homeassistant
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: ghcr.io/home-assistant/home-assistant:stable
+    network_mode: host        # discovery, HomeKit Bridge, Matter, mDNS
+    restart: unless-stopped
+    cap_add: [NET_ADMIN, NET_RAW]   # Bluetooth
+    stop_grace_period: 60s
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${HH_DATA}/homeassistant:/config
+      - /etc/localtime:/etc/localtime:ro
+      - /run/dbus:/run/dbus:ro
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "5"}}

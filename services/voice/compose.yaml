@@ -1,0 +1,21 @@
+# Local speech for Home Assistant's voice assistant: Whisper (speech to text)
+# and Piper (text to speech). Add two Wyoming integrations in Home Assistant:
+# 127.0.0.1:10300 and 127.0.0.1:10200. Recordings never leave the house.
+name: voice
+services:
+  whisper:
+    container_name: wyoming-whisper
+    image: rhasspy/wyoming-whisper:latest
+    command: --model base-int8 --language en --beam-size 1
+    ports: ["127.0.0.1:10300:10300"]
+    volumes: ["${HH_DATA}/voice/whisper:/data"]
+    restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "5"}}
+  piper:
+    container_name: wyoming-piper
+    image: rhasspy/wyoming-piper:latest
+    command: --voice en_US-amy-medium
+    ports: ["127.0.0.1:10200:10200"]
+    volumes: ["${HH_DATA}/voice/piper:/data"]
+    restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "5"}}

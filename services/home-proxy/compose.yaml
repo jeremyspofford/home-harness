@@ -1,0 +1,23 @@
+# Private HTTPS names for the house, reachable only over Tailscale. Caddy gets
+# real certificates by DNS challenge through Cloudflare, so no port is opened
+# to the internet. Needs ${HH_SECRETS}/cloudflare-dns.env with
+# CLOUDFLARE_API_TOKEN (Zone > DNS > Edit, for your zone only).
+# DNS: A records for ${HH_HA_HOST} and ${HH_STATUS_HOST} -> ${HH_TAILSCALE_IP}, proxy off.
+name: home-proxy
+services:
+  home-proxy:
+    container_name: home-proxy
+    build: .
+    image: home-proxy:local
+    network_mode: host
+    restart: unless-stopped
+    env_file: ["${HH_SECRETS}/cloudflare-dns.env"]
+    environment:
+      HH_TAILSCALE_IP: ${HH_TAILSCALE_IP}
+      HH_HA_HOST: ${HH_HA_HOST}
+      HH_STATUS_HOST: ${HH_STATUS_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${HH_DATA}/home-proxy/data:/data
+      - ${HH_DATA}/home-proxy/config:/config
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "5"}}

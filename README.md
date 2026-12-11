@@ -1,6 +1,8 @@
 # Home Harness
 
-A Claude Code skill that sets up a **Home Harness**: one always-on Linux machine where Home Assistant is the hub for every device, and everything else is optional and built on top of it.
+A configurable home server built around Home Assistant, plus a Claude Code skill that sets it up with you. One always-on Linux machine runs Home Assistant as the hub for every device; everything else is optional and built on top of it.
+
+The code is shared; **your install is one file**, `harness.env`, which holds everything personal (paths, domain names, which parts run) and never leaves your machine.
 
 | Pick any of | What you get |
 |---|---|
@@ -15,7 +17,34 @@ A Claude Code skill that sets up a **Home Harness**: one always-on Linux machine
 | Local voice | Whisper and Piper on your machine, with an LLM fallback |
 | Secrets | A private secrets folder, optionally mirrored to a 1Password vault for agents |
 
-## How it works
+## What's in it
+
+```
+harness               the command: init, check, up, down, status, backup, cron, secret, ...
+harness.env.example   every setting, documented; copy to harness.env
+services/<part>/      Docker Compose templates filled in from harness.env
+scripts/backup/       nightly backups: Home Assistant, Scrypted, setup, whole machine
+scripts/secrets/      save a secret without showing it; mirror secrets to 1Password
+docs/RESTORE.md       rebuilding a dead machine from the backups
+skills/               the Claude Code skill that walks you through it
+```
+
+Parts: `homeassistant` `scrypted` `matter-server` `uptime-kuma` `voice` `home-proxy` `cloudflared` `mosquitto` `myride-bridge` (school bus tracking for districts on My Ride K-12).
+
+## Use it without Claude
+
+```sh
+git clone https://github.com/jeremyspofford/home-harness ~/home-harness && cd ~/home-harness
+./harness init        # creates harness.env: fill it in
+./harness init        # creates the folders
+./harness check       # lists missing secrets and how to get each
+./harness up          # starts every part in HH_MODULES
+./harness install-restic && ./harness cron --install   # nightly backups
+```
+
+## Use it with Claude
+
+The skill does the same steps with you:
 
 1. **Onboarding.** Claude looks at what's already on the machine, then asks a few rounds of checkbox questions about what you want.
 2. **Confirmation.** It shows what it will install and what you'll need to do by hand, and waits for *Build it*.
@@ -32,7 +61,7 @@ In Claude Code:
 
 Or copy `skills/home-harness-setup` into `~/.claude/skills/`.
 
-Then ask Claude: *"Set up my home harness."*
+Then ask Claude: *"Set up my home harness."* It clones this repo onto the machine if needed.
 
 ## Needs
 

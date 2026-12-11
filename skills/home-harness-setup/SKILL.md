@@ -7,6 +7,17 @@ description: Set up a "Home Harness" - Home Assistant as the single smart-home h
 
 A Home Harness is one always-on machine where Home Assistant (HA) is the hub for every device, and everything else hangs off it: Apple Home mirrors it, an AI can control it, backups and monitoring keep it alive. Each part is optional. This skill asks what the user wants, confirms, then builds only that, one checked module at a time.
 
+## The app
+
+This skill drives the Home Harness app: the repo that contains this skill (clone `https://github.com/jeremyspofford/home-harness` if it isn't on the machine yet, e.g. to `~/home-harness`).
+
+- `harness.env` holds **everything personal** (paths, domain names, Tailscale address, phone, which parts run). Git ignores it. The code and templates are shared and never edited per house.
+- `services/<part>/compose.yaml` are the templates; Docker Compose fills them in from `harness.env`.
+- `harness` is the command: `init`, `check`, `up`, `down`, `status`, `logs`, `config`, `secret`, `backup`, `install-restic`, `cron`, `notify` (`harness help`).
+- Parts: `homeassistant scrypted matter-server uptime-kuma voice home-proxy cloudflared mosquitto myride-bridge`.
+
+Onboarding answers become `harness.env`; building is mostly `harness up <part>` plus the manual steps in the module files. Prefer improving the app (templates, scripts) over one-off changes on a machine, so every house gets the fix.
+
 ## Rules that hold throughout
 
 - **Onboard first, build second.** Never install or change anything before the user has confirmed the summary in step 3.
@@ -44,6 +55,10 @@ Ask in rounds. Adapt wording to what step 1 found; drop options that are already
 
 Show one short summary: each chosen module, what it installs or changes, what the user will need to do by hand (accounts, pairing codes, app taps), and anything chosen that conflicts or needs a prerequisite (e.g. cameras in Apple Home needs Apple Home; AI control from outside needs a tunnel or HA Cloud). Then ask with AskUserQuestion: *Build it* / *Change something* / *Cancel*. Loop back to the right round on "Change something".
 
+## Step 3b: Write the settings
+
+Run `./harness init` (creates `harness.env` from the example), fill it in from the answers (`HH_MODULES` lists the chosen parts), run `./harness init` again for the folders, and show the user the filled-in file (it holds no secrets; those go in the secrets folder). `./harness check` then lists every secret still missing and how to get it.
+
 ## Step 4: Build in this order
 
 Do only the chosen modules, in this order, each verified before the next. Read the module file before starting it.
@@ -61,7 +76,7 @@ Do only the chosen modules, in this order, each verified before the next. Read t
 | 9 | Liquid Glass theme and kiosk dashboard | `modules/dashboards.md` |
 | 10 | AI control (HA-MCP) and local voice | `modules/ai-and-voice.md` |
 
-Keep every compose file in one git repo (private) such as `~/home-infra/services/<name>/compose.yaml`, and app data in one data folder such as `~/home-data/<name>`. Paths in the module files use those two names; replace them with the user's.
+The compose snippets in the module files are already in `services/`; start a part with `./harness up <part>` and check it with `./harness check`. Secrets: `./harness secret NAME [KEY]`, which the user runs in a real terminal. Backups: `./harness install-restic` (whole machine), then `./harness backup all` once and `./harness cron --install`. Paths in the module files (`~/home-data`, `~/.config/home-secrets`) are the defaults from `harness.env.example`.
 
 ## Step 5: Hand over
 

@@ -1,0 +1,16 @@
+# Uptime Kuma: checks every service and pushes to the phone when one goes
+# down. Listens on 127.0.0.1:3001 only; home-proxy publishes it over Tailscale
+# as ${HH_STATUS_HOST}.
+name: uptime-kuma
+services:
+  uptime-kuma:
+    container_name: uptime-kuma
+    image: louislam/uptime-kuma:2
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      UPTIME_KUMA_HOST: 127.0.0.1
+      UPTIME_KUMA_PORT: "3001"
+    volumes:
+      - ${HH_DATA}/uptime-kuma:/app/data
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "5"}}
