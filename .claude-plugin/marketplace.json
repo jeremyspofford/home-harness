@@ -1,6 +1,11 @@
 {
   "name": "home-harness",
-  "owner": {"name": "jeremyspofford"},
+  "owner": {
+    "name": "jeremyspofford"
+  },
+  "metadata": {
+    "description": "Set up Home Assistant as your home's hub, with optional Apple Home sync, backups, uptime alerts and more."
+  },
   "plugins": [
     {
       "name": "home-harness",
