@@ -1,0 +1,16 @@
+# Liquid Glass theme and kiosk dashboard
+
+## Theme
+- Copy `../assets/liquid-glass.yaml` to `/config/themes/` and make sure `configuration.yaml` has `frontend: themes: !include_dir_merge_named themes`; reload themes.
+- **Apply per dashboard view** (`theme: Liquid Glass` on the view), not as the app-wide default, so admin pages stay plain and readable.
+- The glass needs something behind it: the theme brings a colourful gradient background; Bubble Card and Mushroom (HACS) pick up its radius variables.
+
+## Kiosk dashboard (wall tablet)
+- HACS cards that work well: `kiosk-mode` (hide header/sidebar), `lovelace-wallpanel` (screensaver), `hass-swipe-navigation` (swipe between views), a calendar card (`week-planner-card` or `calendar-card-pro`), `clock-weather-card`, Bubble Card.
+- Views: **Today** (clock-weather, today's calendar, quick toggles, a conditional card for live things like a school bus), **Week**, **Cameras** (snapshots, never a live doorbell feed unless asked).
+- Create a non-admin HA user for the tablet; save its login with the secrets script. Fully Kiosk Browser (Android) or Guided Access (iPad) keeps it on the dashboard.
+- Conditional sections (`visibility`) keep the screen calm: show a card only while it matters.
+- Custom card editors can break after HA frontend updates (blank labels on toggles); edit those cards in YAML and check for a card update.
+
+## Verify
+Screenshot the dashboard (headless browser with a kiosk login, or ask the user for a photo) in light and dark mode.

@@ -1,0 +1,9 @@
+{
+  "name": "home-harness",
+  "version": "0.1.0",
+  "description": "Set up Home Assistant as a home's single hub on an always-on Linux machine, with optional Apple Home sync, cameras, Matter, AI control, encrypted backups, uptime alerts, a Liquid Glass look, a kiosk and local voice.",
+  "author": {"name": "jeremyspofford"},
+  "repository": "https://github.com/jeremyspofford/home-harness",
+  "license": "MIT",
+  "keywords": ["home-assistant", "homekit", "apple-home", "smart-home", "backups"]
+}

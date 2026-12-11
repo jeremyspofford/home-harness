@@ -1,0 +1,11 @@
+{
+  "name": "home-harness",
+  "owner": {"name": "jeremyspofford"},
+  "plugins": [
+    {
+      "name": "home-harness",
+      "source": "./",
+      "description": "Checkbox onboarding, then a step-by-step build of a Home Assistant home server."
+    }
+  ]
+}
