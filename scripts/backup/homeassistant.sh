@@ -32,10 +32,10 @@ mqtt_pub() {
         || log "WARNING: could not publish $1 to MQTT"
 }
 mqtt_discovery() {
-    mqtt_pub homeassistant/sensor/hearth_backup_last/config '{"name":"Hearth last backup","unique_id":"hearth_backup_last_success","object_id":"hearth_last_backup","state_topic":"hearth/backup/last_success","device":{"identifiers":["hearth_backup"],"name":"Hearth backup"}}'
-    mqtt_pub homeassistant/sensor/hearth_backup_size/config '{"name":"Hearth last backup size","unique_id":"hearth_backup_size_mb","object_id":"hearth_last_backup_size","state_topic":"hearth/backup/size_mb","unit_of_measurement":"MB","state_class":"measurement","device":{"identifiers":["hearth_backup"],"name":"Hearth backup"}}'
-    mqtt_pub homeassistant/sensor/hearth_backup_status/config '{"name":"Hearth backup status","unique_id":"hearth_backup_status","object_id":"hearth_backup_status","state_topic":"hearth/backup/status","device":{"identifiers":["hearth_backup"],"name":"Hearth backup"}}'
-    mqtt_pub homeassistant/sensor/hearth_backup_location/config '{"name":"Hearth backup location","unique_id":"hearth_backup_location","object_id":"hearth_backup_location","state_topic":"hearth/backup/location","device":{"identifiers":["hearth_backup"],"name":"Hearth backup"}}'
+    mqtt_pub homeassistant/sensor/hearth_backup_last/config '{"name":"Hearth last backup","unique_id":"hearth_backup_last_success","object_id":"hearth_last_backup","state_topic":"hearth/backup/last_success"}'
+    mqtt_pub homeassistant/sensor/hearth_backup_size/config '{"name":"Hearth last backup size","unique_id":"hearth_backup_size_mb","object_id":"hearth_last_backup_size","state_topic":"hearth/backup/size_mb","unit_of_measurement":"MB","state_class":"measurement"}'
+    mqtt_pub homeassistant/sensor/hearth_backup_status/config '{"name":"Hearth backup status","unique_id":"hearth_backup_status","object_id":"hearth_backup_status","state_topic":"hearth/backup/status"}'
+    mqtt_pub homeassistant/sensor/hearth_backup_location/config '{"name":"Hearth backup location","unique_id":"hearth_backup_location","object_id":"hearth_backup_location","state_topic":"hearth/backup/location"}'
 }
 
 DEST="$HH_BACKUPS/homeassistant"
