@@ -19,6 +19,25 @@
 set -euo pipefail
 . "$(dirname "$0")/../lib.sh"
 
+# MQTT status publishing: the Hearth dashboard reads these retained topics
+# through discovery sensors. Best effort only; a publish problem must never
+# fail a backup, so every call is guarded.
+MQTT_ENV="$HH_SECRETS/mqtt.env"
+MQTT_USER=$(grep '^MQTT_USERNAME=' "$MQTT_ENV" 2>/dev/null | cut -d= -f2- || true)
+MQTT_PASS=$(grep '^MQTT_PASSWORD=' "$MQTT_ENV" 2>/dev/null | cut -d= -f2- || true)
+mqtt_pub() {
+    [ -n "$MQTT_USER" ] || return 0
+    docker exec mosquitto mosquitto_pub -h localhost -p 1883 \
+        -u "$MQTT_USER" -P "$MQTT_PASS" -r -t "$1" -m "$2" 2>/dev/null \
+        || log "WARNING: could not publish $1 to MQTT"
+}
+mqtt_discovery() {
+    mqtt_pub homeassistant/sensor/hearth_backup_last/config '{"name":"Hearth last backup","unique_id":"hearth_backup_last_success","object_id":"hearth_last_backup","state_topic":"hearth/backup/last_success","device":{"identifiers":["hearth_backup"],"name":"Hearth backup"}}'
+    mqtt_pub homeassistant/sensor/hearth_backup_size/config '{"name":"Hearth last backup size","unique_id":"hearth_backup_size_mb","object_id":"hearth_last_backup_size","state_topic":"hearth/backup/size_mb","unit_of_measurement":"MB","state_class":"measurement","device":{"identifiers":["hearth_backup"],"name":"Hearth backup"}}'
+    mqtt_pub homeassistant/sensor/hearth_backup_status/config '{"name":"Hearth backup status","unique_id":"hearth_backup_status","object_id":"hearth_backup_status","state_topic":"hearth/backup/status","device":{"identifiers":["hearth_backup"],"name":"Hearth backup"}}'
+    mqtt_pub homeassistant/sensor/hearth_backup_location/config '{"name":"Hearth backup location","unique_id":"hearth_backup_location","object_id":"hearth_backup_location","state_topic":"hearth/backup/location","device":{"identifiers":["hearth_backup"],"name":"Hearth backup"}}'
+}
+
 DEST="$HH_BACKUPS/homeassistant"
 REMOTE="$HH_RCLONE_CRYPT:Home Assistant"
 KEEP_LOCAL=$HH_KEEP_LOCAL
@@ -34,10 +53,16 @@ log "backup start: $file"
 
 if ! docker ps --format '{{.Names}}' | grep -qx "$CONTAINER"; then
     log "ERROR: container $CONTAINER is not running; no backup was made"
+    mqtt_pub hearth/backup/status failed
     exit 1
 fi
 
-cleanup() { docker exec "$CONTAINER" rm -rf "$SNAP" 2>/dev/null || true; rm -f "$file.partial"; }
+cleanup() {
+    local rc=$?
+    docker exec "$CONTAINER" rm -rf "$SNAP" 2>/dev/null || true
+    rm -f "$file.partial"
+    if [ "$rc" -ne 0 ]; then mqtt_pub hearth/backup/status failed || true; fi
+}
 trap cleanup EXIT
 
 # 1. Database snapshot. Skipped if the history database is not SQLite.
@@ -92,6 +117,13 @@ log "verified: $(wc -l <<<"$listing") files, $entries integrations"
 
 mv "$file.partial" "$file"
 log "local backup ok: $(du -h "$file" | cut -f1)"
+
+# Tell the Hearth dashboard about this backup (retained MQTT, discovery first).
+mqtt_discovery
+mqtt_pub hearth/backup/last_success "$(date -d "@$(stat -c%Y "$file")" '+%F %T')"
+mqtt_pub hearth/backup/size_mb "$(awk -v b="$(stat -c%s "$file")" 'BEGIN { printf "%.1f", b / 1048576 }')"
+mqtt_pub hearth/backup/location "Beelink ~/home-backups/homeassistant, plus Google Drive (encrypted)"
+mqtt_pub hearth/backup/status ok
 
 # 4. Keep the newest KEEP_LOCAL archives.
 ls -1t "$DEST"/homeassistant-*.tar.gz | tail -n +$((KEEP_LOCAL + 1)) | xargs -r rm --
